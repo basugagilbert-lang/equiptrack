@@ -1,0 +1,14 @@
+RewriteEngine On
+RewriteRule ^about\.php$ pages/site/about.php [L]
+RewriteRule ^(account|forgot_password|login|logout|register|register_instructor|register_staff|reset_password|setup_admin)\.php$ pages/auth/$1.php [L]
+RewriteRule ^(borrow|borrowed_detail|my_items)\.php$ pages/borrower/$1.php [L]
+RewriteRule ^(approvals|borrowers|dashboard|equipment|reports|transactions|users)\.php$ pages/admin/$1.php [L]
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "README.txt">
+  Require all denied
+</Files>
+<FilesMatch "\.sql$">
+  Require all denied
+</FilesMatch>

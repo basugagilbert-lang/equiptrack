@@ -1,0 +1,43 @@
+.global-theme-toggle{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid #718096;border-radius:7px;background:#17243b;color:#fff;font-size:16px;box-shadow:0 3px 10px #0002;cursor:pointer}.global-theme-toggle:hover{background:#26395f;transform:translateY(-1px)}.theme-brand-tools{display:flex;align-items:center;gap:9px;min-width:0}.theme-brand-tools .global-theme-toggle{position:static}.global-theme-toggle.theme-floating{position:fixed;right:18px;top:18px;z-index:9999}
+body[data-theme="dark"]{background:#101827!important;color:#e3e9f2!important;color-scheme:dark}body[data-theme="dark"] main,body[data-theme="dark"] .portal-main,body[data-theme="dark"] .admin-main,body[data-theme="dark"] .portal-content{background-color:#101827;color:#e3e9f2}
+body[data-theme="dark"] .portal-body,body[data-theme="dark"] .admin-body,body[data-theme="dark"] .login{background:#101827!important;color:#e3e9f2!important}
+body[data-theme="dark"] .portal-content .card,body[data-theme="dark"] .admin-main .card,body[data-theme="dark"] .login .auth-card,body[data-theme="dark"] .login .auth-panel,body[data-theme="dark"] .profile-card{background:#1c293d!important;border-color:#35445b!important;color:#e3e9f2}
+body[data-theme="dark"] .auth-box,body[data-theme="dark"] .form-card,body[data-theme="dark"] .login-box,body[data-theme="dark"] .register-box,body[data-theme="dark"] .admin-chart-card,body[data-theme="dark"] .admin-content{background:#1c293d!important;border-color:#35445b!important;color:#e3e9f2}
+body[data-theme="dark"] .auth-box h1,body[data-theme="dark"] .auth-box h2,body[data-theme="dark"] .form-card h1,body[data-theme="dark"] .login-box h1,body[data-theme="dark"] .register-box h1{color:#edf2f8}
+body[data-theme="dark"] .portal-content h1,body[data-theme="dark"] .portal-content h2,body[data-theme="dark"] .portal-content h3,body[data-theme="dark"] .admin-main h1,body[data-theme="dark"] .admin-main h2,body[data-theme="dark"] .admin-main h3,body[data-theme="dark"] .login h1,body[data-theme="dark"] .login h2{color:#edf2f8}
+body[data-theme="dark"] .portal-content p,body[data-theme="dark"] .admin-main p,body[data-theme="dark"] .login p,body[data-theme="dark"] .portal-content label,body[data-theme="dark"] .admin-main label{color:#bac6d6}
+body[data-theme="dark"] table,body[data-theme="dark"] .table{--bs-table-bg:#1c293d;--bs-table-color:#e3e9f2;--bs-table-border-color:#35445b;color:#e3e9f2}body[data-theme="dark"] .table>:not(caption)>*>*{background-color:#1c293d;color:#e3e9f2;border-color:#35445b}
+body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background-color:#17243b!important;border-color:#46566e!important;color:#edf2f8!important}body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#9ba9bc}
+body[data-theme="dark"] .profile-body{background:#101827;color:#e3e9f2}body[data-theme="dark"] .proposal-preview-dialog,body[data-theme="dark"] .certificate-preview-dialog{background:#1c293d;color:#e3e9f2}
+/* Keep text readable when page styles set light-theme colors directly. */
+body[data-theme="dark"] .admin-page-heading h1,body[data-theme="dark"] .admin-stat strong,body[data-theme="dark"] .admin-chart-heading h2,body[data-theme="dark"] .status-legend li strong,body[data-theme="dark"] .portal-content>h2,body[data-theme="dark"] .portal-content>section>h3{color:#edf2f8!important}
+body[data-theme="dark"] .admin-kicker,body[data-theme="dark"] .admin-page-heading .admin-kicker,body[data-theme="dark"] .admin-stat span,body[data-theme="dark"] .admin-chart-heading p,body[data-theme="dark"] .donut-total span,body[data-theme="dark"] .status-legend li,body[data-theme="dark"] .activity-value,body[data-theme="dark"] .activity-month-label,body[data-theme="dark"] .chart-empty-note,body[data-theme="dark"] .portal-topbar{color:#c3cede!important}
+body[data-theme="dark"] .admin-stat,body[data-theme="dark"] .admin-chart-card,body[data-theme="dark"] .portal-topbar,body[data-theme="dark"] .portal-content>section,body[data-theme="dark"] .portal-content .card,body[data-theme="dark"] .admin-content .card,body[data-theme="dark"] .admin-content section{background-color:#1c293d;border-color:#35445b;color:#e3e9f2}
+body[data-theme="dark"] .portal-role-chip{background:#30415a;color:#e3e9f2}
+body[data-theme="dark"] .admin-main a:not(.btn):not(.admin-brand):not(.admin-nav-logout),body[data-theme="dark"] .portal-content a:not(.btn):not(.portal-brand):not(.portal-logout){color:#9fc2ff}
+body[data-theme="dark"] .admin-main .btn.ghost,body[data-theme="dark"] .portal-content .btn.ghost{background:#24344c;color:#e3e9f2;border-color:#64748b}
+body[data-theme="dark"] .admin-main .muted,body[data-theme="dark"] .portal-content .muted,body[data-theme="dark"] .admin-main small,body[data-theme="dark"] .portal-content small{color:#bac6d6}
+body[data-theme="dark"] .admin-main .tag.grey,body[data-theme="dark"] .portal-content .tag.grey{background:#39475b;color:#e3e9f2}
+body[data-theme="dark"] .admin-main .alert.warnbar,body[data-theme="dark"] .portal-content .alert.warnbar{background:#493b1d;border-color:#80692d;color:#ffe5a0}
+body[data-theme="dark"] .admin-main .alert.ok,body[data-theme="dark"] .portal-content .alert.ok{background:#173d31;border-color:#28634e;color:#b9f0d2}
+body[data-theme="dark"] .admin-main .alert.err,body[data-theme="dark"] .portal-content .alert.err{background:#482b31;border-color:#79424c;color:#ffc6cb}
+body[data-theme="dark"] .activity-chart{background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#35445b 44px,#35445b 45px)}
+body[data-theme="dark"] .donut-track{stroke:#35445b}
+/* Authentication pages use several fixed navy label and link colors. */
+body[data-theme="dark"] .auth-card label,body[data-theme="dark"] .auth-card.register-box label{color:#e3e9f2!important}
+body[data-theme="dark"] .auth-card .auth-label .bi,body[data-theme="dark"] .auth-card .forgot-link .bi{color:#b8c7dc!important}
+body[data-theme="dark"] .auth-card small a,body[data-theme="dark"] .auth-card .auth-main>.auth-home-link,body[data-theme="dark"] .auth-card .forgot-link{color:#9fc2ff!important}
+body[data-theme="dark"] .auth-card .login-tabs button{color:#dce6f5}
+body[data-theme="dark"] .auth-card .login-tabs button[aria-selected=true]{color:#fff}
+body[data-theme="dark"] .auth-card .registration-roles a{color:#dce6f5}
+body[data-theme="dark"] .auth-card .registration-roles a.active{color:#fff}
+/* Admin dashboard sections and tables sit directly inside .admin-main. */
+body[data-theme="dark"] .admin-main>section{background:#1c293d!important;border-color:#35445b!important;color:#e3e9f2!important}
+body[data-theme="dark"] .admin-main>section .admin-section-title h2{color:#edf2f8!important}
+body[data-theme="dark"] .admin-main>section .admin-section-title a{color:#a9cbff!important}
+body[data-theme="dark"] .admin-main>section table,body[data-theme="dark"] .admin-main>section thead,body[data-theme="dark"] .admin-main>section tbody{background:#1c293d!important;color:#e3e9f2!important}
+body[data-theme="dark"] .admin-main>section th{background:#26364d!important;color:#dce6f5!important;border-color:#46566e!important}
+body[data-theme="dark"] .admin-main>section td{background:#1c293d!important;color:#e3e9f2!important;border-color:#35445b!important}
+body[data-theme="dark"] .admin-main>section td .muted{color:#bac6d6!important}
+body[data-theme="dark"] .admin-main>section .tag.grey{background:#39475b!important;color:#e3e9f2!important}
+@media(max-width:600px){.global-theme-toggle.theme-floating{right:12px;top:12px;width:42px;height:42px}.theme-brand-tools{gap:6px}.theme-brand-tools .brand,.theme-brand-tools .profile-brand,.theme-brand-tools .portal-brand,.theme-brand-tools .admin-brand,.theme-brand-tools .auth-brandbar{min-width:0}}

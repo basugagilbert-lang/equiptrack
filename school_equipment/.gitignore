@@ -1,0 +1,5 @@
+# Private production credentials
+/config/deployment.php
+
+# Runtime logs
+/logs/*.log
