@@ -185,3 +185,108 @@ body.portal-body{min-height:100vh;margin:0;background:#eef1f5;color:#14213d;font
 .portal-content{max-width:1480px;margin:0 auto;padding:1.35rem clamp(1rem,3vw,2rem) 2rem}.portal-content>h2{margin:0 0 1rem;color:#14213d;font-size:1.55rem;letter-spacing:-.025em}.portal-content>p.muted{margin:.25rem 0 1rem}.portal-content>section{margin-bottom:1rem;border:1px solid #d9dee7;border-radius:8px;box-shadow:0 2px 8px #14213d05}.portal-content>section>h3{color:#14213d}.portal-content .alert{margin-bottom:1rem}
 @media(max-width:760px){.portal-shell{grid-template-columns:1fr}.portal-sidebar{position:static;height:auto;overflow:visible;gap:.7rem;padding:1rem}.portal-navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .5rem}.portal-nav-label{grid-column:1/-1}.portal-sidebar-footer{margin-top:.25rem}.portal-main{min-width:0}.portal-topbar{min-height:54px}.portal-content{padding:1rem}}
 @media(max-width:460px){.portal-navigation{grid-template-columns:1fr}.portal-navigation>a{padding:.5rem .65rem}.portal-topbar{font-size:.7rem}.portal-content>h2{font-size:1.35rem}.portal-content>section{padding:.85rem}}
+
+/* Student equipment catalog: keep copy readable when the theme toggle sets dark mode. */
+body[data-theme="dark"] .portal-content>section:last-of-type{background:#1c293d!important;border-color:#46566e!important;color:#f1f5fb!important}
+body[data-theme="dark"] .portal-content>section:last-of-type h3{color:#fff!important}
+body[data-theme="dark"] .portal-content>section:last-of-type table,
+body[data-theme="dark"] .portal-content>section:last-of-type tbody,
+body[data-theme="dark"] .portal-content>section:last-of-type tr,
+body[data-theme="dark"] .portal-content>section:last-of-type td{background:#1c293d!important;color:#f1f5fb!important;border-color:#46566e!important}
+body[data-theme="dark"] .portal-content>section:last-of-type th{background:#30415a!important;color:#fff!important;border-color:#52647c!important}
+body[data-theme="dark"] .portal-content>section:last-of-type td .muted{color:#d3dceb!important}
+body[data-theme="dark"] .portal-content>section:last-of-type td .tag.green{background:#145c42!important;color:#e2fff0!important}
+/* My items summary and borrowing history. */
+body[data-theme="dark"] .portal-content>.stats .stat{background:#1c293d!important;border-color:#46566e!important;color:#f1f5fb!important}
+body[data-theme="dark"] .portal-content>.stats .stat b{color:#fff!important}
+body[data-theme="dark"] .portal-content>.stats .stat span{color:#d3dceb!important}
+body[data-theme="dark"] .portal-content>section:not(:last-of-type){background:#1c293d!important;border-color:#46566e!important;color:#f1f5fb!important}
+body[data-theme="dark"] .portal-content>section:not(:last-of-type) h3{color:#fff!important}
+body[data-theme="dark"] .portal-content>section:not(:last-of-type) table,
+body[data-theme="dark"] .portal-content>section:not(:last-of-type) tbody,
+body[data-theme="dark"] .portal-content>section:not(:last-of-type) tr,
+body[data-theme="dark"] .portal-content>section:not(:last-of-type) td{background:#1c293d!important;color:#f1f5fb!important;border-color:#46566e!important}
+body[data-theme="dark"] .portal-content>section:not(:last-of-type) th{background:#30415a!important;color:#fff!important;border-color:#52647c!important}
+body[data-theme="dark"] .portal-content>section:not(:last-of-type) td .muted{color:#d3dceb!important}
+/* The borrower sidebar follows the selected theme instead of staying navy in light mode. */
+body[data-theme="light"] .portal-sidebar{background:#fff!important;color:#14213d!important;border-right:1px solid #d9dee7}
+body[data-theme="light"] .portal-brand{color:#14213d!important;border-bottom-color:#d9dee7}
+body[data-theme="light"] .portal-brand small{color:#667085!important}
+body[data-theme="light"] .portal-navigation>a{color:#344563!important}
+body[data-theme="light"] .portal-navigation>a>.bi{color:#64748b!important}
+body[data-theme="light"] .portal-nav-label{color:#667085!important}
+body[data-theme="light"] .portal-navigation>a:hover{background:#eef2f8!important;color:#14213d!important}
+body[data-theme="light"] .portal-navigation>a.active{background:#e8edf5!important;color:#14213d!important;box-shadow:inset 3px 0 #f2b705}
+body[data-theme="light"] .portal-navigation>a.active>.bi{color:#9a6700!important}
+body[data-theme="light"] .portal-sidebar-footer{border-top-color:#d9dee7}
+body[data-theme="light"] .portal-user strong{color:#14213d!important}
+body[data-theme="light"] .portal-user small{color:#667085!important}
+body[data-theme="light"] .portal-avatar{background:#e8edf5!important;color:#9a6700!important}
+body[data-theme="light"] .portal-logout{color:#344563!important}
+body[data-theme="light"] .portal-logout:hover{background:#eef2f8!important;color:#14213d!important}
+/* Header bar follows the active theme as well. */
+body[data-theme="dark"] .portal-topbar{background:#1c293d!important;color:#e3e9f2!important;border-bottom-color:#35445b!important}
+body[data-theme="dark"] .portal-topbar>span:first-child .bi{color:#f2c14e!important}
+body[data-theme="dark"] .portal-role-chip{background:#30415a!important;color:#f1f5fb!important}
+body[data-theme="light"] .portal-topbar{background:#fff!important;color:#53627b!important;border-bottom-color:#d9dee7!important}
+body[data-theme="light"] .portal-role-chip{background:#e8edf5!important;color:#344563!important}
+/* Larger, consistent reading sizes across student, admin, and account pages. */
+body{font-size:16px}
+.portal-navigation>a,.admin-sidebar nav a,.portal-user strong,.admin-sidebar-user strong{font-size:.95rem}
+.portal-nav-label,.admin-nav-label{font-size:.76rem}
+.portal-brand small,.admin-brand small,.portal-user small,.admin-sidebar-user small{font-size:.78rem}
+.portal-topbar{font-size:.92rem}
+.portal-role-chip,.admin-nav-badge{font-size:.8rem}
+.portal-content table,.admin-main table,.admin-content table{font-size:.95rem}
+.portal-content th,.admin-main th,.admin-content th{font-size:.88rem}
+.portal-content .muted,.admin-main .muted,.admin-content .muted,.portal-content small,.admin-main small,.admin-content small{font-size:.84rem}
+.portal-content .btn,.admin-main .btn,.admin-content .btn,.portal-content input,.portal-content select,.admin-main input,.admin-main select{font-size:.95rem}
+.portal-content .tag,.admin-main .tag,.admin-content .tag{font-size:.82rem}
+body.scroll-reveal-enabled .scroll-reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease var(--reveal-delay,0ms),transform .55s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)}
+body.scroll-reveal-enabled .scroll-reveal.scroll-revealed{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){body.scroll-reveal-enabled .scroll-reveal{opacity:1;transform:none;transition:none}}
+body[data-theme="light"] .portal-content>section:last-of-type a.btn.sm{background:#fff!important;color:#14213d!important;border:1px solid #9aa8bf!important}
+body[data-theme="light"] .portal-content>section:last-of-type a.btn.sm:hover{background:#eef2f8!important;color:#14213d!important}
+body[data-theme="light"] .portal-content>section:last-of-type a.btn.sm:focus-visible{outline:3px solid #344563!important;outline-offset:2px}
+body[data-theme="light"] .portal-content #available-equipment a.btn.sm{background:#fff!important;color:#14213d!important;border:1px solid #9aa8bf!important}
+body[data-theme="light"] .portal-content #available-equipment a.btn.sm:hover{background:#eef2f8!important;color:#14213d!important}
+body[data-theme="light"] .portal-content #available-equipment a.btn.sm:focus-visible{outline:3px solid #344563!important;outline-offset:2px}
+body[data-theme="light"] .global-theme-toggle{background:#fff!important;color:#14213d!important;border-color:#c6cfdd!important;box-shadow:0 2px 8px #14213d18}
+body[data-theme="light"] .global-theme-toggle:hover{background:#eef2f8!important;color:#14213d!important}
+/* Fluid layout safeguards for phones and tablets. */
+main,.admin-main,.portal-main,.portal-content,.admin-content,.form-card,.login-box,.register-box{min-width:0;max-width:100%}
+.cols,.grid,.admin-two-col,.admin-chart-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.search{min-width:0}.search input,.search select{min-width:0;max-width:100%;flex:1 1 220px}
+.admin-section-title,.admin-chart-heading{flex-wrap:wrap}
+.admin-inline-form{max-width:100%}
+.admin-table-wrap,.portal-content>section{max-width:100%;overscroll-behavior-x:contain}
+img,svg,video,iframe{max-width:100%}
+@media(max-width:760px){
+  .portal-sidebar,.admin-sidebar{width:100%;min-width:0}
+  .portal-shell,.admin-shell{grid-template-columns:minmax(0,1fr)}
+  .portal-topbar{flex-wrap:wrap}
+  .admin-page-heading{flex-wrap:wrap;gap:.7rem}
+  .admin-chart-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  main,.admin-main{padding-left:.75rem;padding-right:.75rem}
+  .portal-content{padding:.85rem .7rem 1.25rem}
+  .portal-content>section,.admin-main>section{padding:.8rem}
+  .portal-navigation,.admin-sidebar nav{grid-template-columns:minmax(0,1fr)}
+  .portal-topbar{align-items:flex-start;padding:.7rem .8rem;gap:.5rem}
+  .portal-topbar>span:first-child{max-width:100%;overflow-wrap:anywhere}
+  .stats,.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .cols,.grid,.admin-two-col{grid-template-columns:minmax(0,1fr)}
+  .search{align-items:stretch}
+  .search input,.search select{flex-basis:100%;width:100%}
+  .search .btn{width:100%}
+  .login-box,.register-box,.form-card{width:100%;padding:1rem}
+  .portal-content table,.admin-main table,.admin-content table{min-width:620px}
+  .admin-table-wrap,.portal-content>section{overflow-x:auto}
+  .activity-chart{min-width:280px}
+}
+@media(max-width:360px){
+  .stats,.admin-stat-grid{grid-template-columns:minmax(0,1fr)}
+  .portal-navigation>a,.admin-sidebar nav a{padding:.55rem .6rem}
+  .portal-role-chip{white-space:nowrap}
+}

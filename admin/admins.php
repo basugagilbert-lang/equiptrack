@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/admin_auth.php';
 require_super_admin();
 require_once __DIR__ . '/../includes/admin_audit.php';
-$title = 'Admin accounts';
+$title = 'Admin Accounts';
 $error = '';
 $values = ['username' => '', 'full_name' => '', 'email' => ''];
 
@@ -106,19 +106,19 @@ include __DIR__ . '/../includes/admin_header.php';
 ?>
 <?php if ($error): ?><div class="alert err" role="alert"><?= e($error) ?></div><?php endif; ?>
 <section>
-  <h2>Create admin</h2>
+  <h2>Create Admin</h2>
   <form method="post" class="grid">
     <?= csrf_field() ?><input type="hidden" name="action" value="create">
     <label>Username<input name="username" minlength="4" maxlength="30" pattern="[A-Za-z0-9_]+" required value="<?= e($values['username']) ?>"></label>
-    <label>Full name<input name="full_name" maxlength="100" required value="<?= e($values['full_name']) ?>"></label>
+    <label>Full Name<input name="full_name" maxlength="100" required value="<?= e($values['full_name']) ?>"></label>
     <label>Recovery email<input type="email" name="email" maxlength="150" required value="<?= e($values['email']) ?>"></label>
-    <label>Password (12+ characters, uppercase, lowercase, a number, and a symbol)<input type="password" name="password" minlength="<?= ADMIN_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
-    <label>Confirm password<input type="password" name="confirm_password" minlength="<?= ADMIN_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
-    <div class="actions"><button class="btn">Create admin</button></div>
+    <label>Password (12+ Characters, Uppercase, Lowercase, a Number, and a Symbol)<input type="password" name="password" minlength="<?= ADMIN_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
+    <label>Confirm Password<input type="password" name="confirm_password" minlength="<?= ADMIN_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
+    <div class="actions"><button class="btn">Create Admin</button></div>
   </form>
 </section>
 <section>
-  <h2>Admin accounts</h2>
+  <h2>Admin Accounts</h2>
   <div class="admin-table-wrap"><table>
     <tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>2FA</th><th>Created</th><th>Reset 2FA</th></tr>
     <?php foreach ($admins as $admin): ?><tr>
@@ -129,7 +129,7 @@ include __DIR__ . '/../includes/admin_header.php';
         <form method="post" class="admin-inline-form" onsubmit="return confirm('Reset this admin’s 2FA and require re-enrollment?')">
           <?= csrf_field() ?><input type="hidden" name="action" value="reset_2fa">
           <input type="hidden" name="target_admin_id" value="<?= (int)$admin['id'] ?>">
-          <input type="password" name="current_password" required autocomplete="current-password" placeholder="Your password">
+          <input type="password" name="current_password" required autocomplete="current-password" placeholder="Your Password">
           <button class="link">Reset 2FA</button>
         </form>
       <?php else: ?>—<?php endif; ?></td>
@@ -137,13 +137,13 @@ include __DIR__ . '/../includes/admin_header.php';
   </table></div>
 </section>
 <section>
-  <h2>Recent admin audit events</h2>
+  <h2>Recent Admin Audit Events</h2>
   <div class="admin-table-wrap"><table>
     <tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th><th>IP</th></tr>
     <?php foreach ($audit as $event): ?><tr>
       <td><?= e($event['created_at']) ?></td><td><?= e($event['actor_username'] ?? 'Deleted admin') ?></td>
-      <td><?= e($event['action']) ?></td><td><?= e($event['target_username'] ?? '-') ?></td>
-      <td><?= e($event['details'] ?? '-') ?></td><td><?= e($event['ip_address']) ?></td>
+      <td><?= e(ucwords(str_replace('_', ' ', (string)$event['action']))) ?></td><td><?= e($event['target_username'] ?? '-') ?></td>
+      <td><?= e($event['details'] !== null ? ucwords((string)$event['details']) : '-') ?></td><td><?= e($event['ip_address']) ?></td>
     </tr><?php endforeach; if (!$audit): ?><tr><td colspan="6" class="muted">No audit events.</td></tr><?php endif; ?>
   </table></div>
 </section>

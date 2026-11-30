@@ -92,12 +92,12 @@ $requests = $requestQuery->fetchAll();
 include __DIR__ . '/../includes/admin_header.php';
 ?>
 <section>
-  <h2>Pending borrowing requests</h2>
-  <form method="get" class="search"><select name="borrower_type"><option value="">All borrower types</option>
+  <h2>Pending Borrowing Requests</h2>
+  <form method="get" class="search"><select name="borrower_type"><option value="">All Borrower Types</option>
     <?php foreach ($borrowerTypes as $type => $label): ?><option value="<?= e($type) ?>" <?= $typeFilter === $type ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
   </select><button class="btn">Filter</button></form>
   <div class="admin-table-wrap"><table>
-    <tr><th>Borrower type</th><th>Borrower</th><th>Equipment</th><th>Qty</th><th>Requested / needed</th><th>Due</th><th>Purpose / class</th><th>Available</th><th>Decision</th></tr>
+    <tr><th>Borrower Type</th><th>Borrower</th><th>Equipment</th><th>Qty</th><th>Requested / Needed</th><th>Due</th><th>Purpose / Class</th><th>Available</th><th>Decision</th></tr>
     <?php foreach ($requests as $request): ?><tr>
       <td><span class="tag grey"><?= e($borrowerTypes[$request['borrower_type']] ?? 'Borrower') ?></span></td>
       <td><?= e($request['borrower_name'] ?? '-') ?><br><small class="muted"><?= e($request['borrower_identifier'] ?? '-') ?></small></td>
@@ -108,10 +108,10 @@ include __DIR__ . '/../includes/admin_header.php';
         <form method="post" class="admin-inline-form"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$request['id'] ?>">
           <input type="hidden" name="action" value="approve"><button class="btn sm">Approve</button></form>
         <form method="post" class="admin-inline-form"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$request['id'] ?>">
-          <input type="hidden" name="action" value="reject"><input name="reason" maxlength="255" placeholder="Optional reason">
+          <input type="hidden" name="action" value="reject"><input name="reason" maxlength="255" placeholder="Optional Reason">
           <button class="btn sm ghost">Reject</button></form>
       </td>
-    </tr><?php endforeach; if (!$requests): ?><tr><td colspan="9" class="muted">There are no pending requests.</td></tr><?php endif; ?>
+    </tr><?php endforeach; if (!$requests): ?><tr><td colspan="9" class="muted">There Are No Pending Requests.</td></tr><?php endif; ?>
   </table></div>
 </section>
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>

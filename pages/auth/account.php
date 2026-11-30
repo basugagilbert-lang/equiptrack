@@ -23,12 +23,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('account.php');
 }
 include $appRoot . '/includes/header.php'; ?>
-<h2>My account</h2>
-<section class="form-card"><h3>Change password</h3>
+<h2>My Account</h2>
+<section class="form-card"><h3>Change Password</h3>
 <form method="post" class="grid"><?= csrf_field() ?>
-  <label>Current password<input type="password" name="current" required></label>
-  <label>New password (6+ characters, uppercase, lowercase, and a number)<input type="password" name="new" minlength="<?= PASSWORD_MIN_LENGTH ?>" required></label>
-  <label>Confirm new password<input type="password" name="confirm" minlength="<?= PASSWORD_MIN_LENGTH ?>" required></label>
-  <div class="actions"><button class="btn">Save password</button></div>
+  <label>Current Password<input type="password" name="current" required></label>
+  <label>New Password (6+ Characters, Uppercase, Lowercase, and a Number)<input type="password" name="new" minlength="<?= PASSWORD_MIN_LENGTH ?>" required></label>
+  <label>Confirm New Password<input type="password" name="confirm" minlength="<?= PASSWORD_MIN_LENGTH ?>" required></label>
+  <div class="actions"><button class="btn">Save Password</button></div>
 </form></section>
 <?php include $appRoot . '/includes/footer.php';

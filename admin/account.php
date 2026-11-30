@@ -30,13 +30,13 @@ include __DIR__ . '/../includes/admin_header.php';
 ?>
 <?php if ($error): ?><div class="alert err" role="alert"><?= e($error) ?></div><?php endif; ?>
 <section class="form-card">
-  <h2>Change admin password</h2>
+  <h2>Change Admin Password</h2>
   <form method="post" class="grid">
     <?= csrf_field() ?>
-    <label>Current password<input type="password" name="current_password" required autocomplete="current-password"></label>
-    <label>New password (12+ characters, uppercase, lowercase, a number, and a symbol)<input type="password" name="password" minlength="<?= ADMIN_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
-      <label>Confirm new password<input type="password" name="confirm_password" minlength="<?= ADMIN_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
-    <div class="actions"><button class="btn">Change password</button></div>
+    <label>Current Password<input type="password" name="current_password" required autocomplete="current-password"></label>
+    <label>New Password (12+ Characters, Uppercase, Lowercase, a Number, and a Symbol)<input type="password" name="password" minlength="<?= ADMIN_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
+      <label>Confirm New Password<input type="password" name="confirm_password" minlength="<?= ADMIN_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
+    <div class="actions"><button class="btn">Change Password</button></div>
   </form>
 </section>
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>

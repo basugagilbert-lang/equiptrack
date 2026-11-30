@@ -3,11 +3,11 @@ require_once __DIR__ . '/../includes/admin_auth.php';
 $title = 'Dashboard';
 
 $stats = [
-    'Equipment types' => (int)$pdo->query('SELECT COUNT(*) FROM equipment')->fetchColumn(),
-    'Units available' => (int)$pdo->query('SELECT COALESCE(SUM(available_qty), 0) FROM equipment')->fetchColumn(),
-    'Currently borrowed' => (int)$pdo->query("SELECT COALESCE(SUM(qty), 0) FROM transactions WHERE status='Borrowed'")->fetchColumn(),
-    'Overdue records' => (int)$pdo->query("SELECT COUNT(*) FROM transactions WHERE status='Borrowed' AND due_date < CURDATE()")->fetchColumn(),
-    'Pending requests' => (int)$pdo->query("SELECT COUNT(*) FROM transactions WHERE status='Pending'")->fetchColumn(),
+    'Equipment Types' => (int)$pdo->query('SELECT COUNT(*) FROM equipment')->fetchColumn(),
+    'Units Available' => (int)$pdo->query('SELECT COALESCE(SUM(available_qty), 0) FROM equipment')->fetchColumn(),
+    'Currently Borrowed' => (int)$pdo->query("SELECT COALESCE(SUM(qty), 0) FROM transactions WHERE status='Borrowed'")->fetchColumn(),
+    'Overdue Records' => (int)$pdo->query("SELECT COUNT(*) FROM transactions WHERE status='Borrowed' AND due_date < CURDATE()")->fetchColumn(),
+    'Pending Requests' => (int)$pdo->query("SELECT COUNT(*) FROM transactions WHERE status='Pending'")->fetchColumn(),
 ];
 $statusRows = $pdo->query(
     "SELECT CASE WHEN status='Borrowed' AND due_date < CURDATE() THEN 'Overdue' ELSE status END AS chart_status,
@@ -15,7 +15,7 @@ $statusRows = $pdo->query(
      FROM transactions
      GROUP BY chart_status"
 )->fetchAll();
-$statusLabels = ['Borrowed' => 'Active loans', 'Pending' => 'Pending', 'Returned' => 'Returned', 'Overdue' => 'Overdue', 'Rejected' => 'Rejected', 'Cancelled' => 'Cancelled'];
+$statusLabels = ['Borrowed' => 'Active Loans', 'Pending' => 'Pending', 'Returned' => 'Returned', 'Overdue' => 'Overdue', 'Rejected' => 'Rejected', 'Cancelled' => 'Cancelled'];
 $statusCounts = array_fill_keys(array_keys($statusLabels), 0);
 foreach ($statusRows as $statusRow) {
     if (isset($statusCounts[$statusRow['chart_status']])) $statusCounts[$statusRow['chart_status']] = (int)$statusRow['total'];
@@ -62,14 +62,14 @@ include __DIR__ . '/../includes/admin_header.php';
 ?>
 <div class="admin-stat-grid">
   <?php foreach ($stats as $label => $value): ?>
-    <div class="admin-stat <?= $label === 'Pending requests' ? 'primary' : ($label === 'Overdue records' && $value > 0 ? 'warning' : '') ?>">
+    <div class="admin-stat <?= $label === 'Pending Requests' ? 'primary' : ($label === 'Overdue Records' && $value > 0 ? 'warning' : '') ?>">
       <strong><?= $value ?></strong><span><?= e($label) ?></span>
     </div>
   <?php endforeach; ?>
 </div>
 <div class="admin-chart-grid">
   <section class="admin-chart-card">
-    <div class="admin-chart-heading"><div><h2>Borrowing status</h2><p>Current status across all transactions</p></div><span class="chart-heading-icon"><i class="bi bi-pie-chart" aria-hidden="true"></i></span></div>
+    <div class="admin-chart-heading"><div><h2>Borrowing Status</h2><p>Current Status Across All Transactions</p></div><span class="chart-heading-icon"><i class="bi bi-pie-chart" aria-hidden="true"></i></span></div>
     <div class="status-chart-layout">
       <div class="status-donut" role="img" aria-label="Transaction status distribution: <?= e(implode(', ', array_map(static fn($key, $value) => $statusLabels[$key] . ' ' . $value, array_keys($statusCounts), array_values($statusCounts)))) ?>">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="donut-track" cx="50" cy="50" r="40"></circle>
@@ -77,7 +77,7 @@ include __DIR__ . '/../includes/admin_header.php';
           <circle class="donut-segment status-color-<?= e(strtolower($status)) ?>" cx="50" cy="50" r="40" stroke-dasharray="<?= number_format($segmentLength, 2, '.', '') ?> <?= number_format($chartCircumference - $segmentLength, 2, '.', '') ?>" stroke-dashoffset="<?= number_format(-$chartOffset, 2, '.', '') ?>"></circle>
           <?php $chartOffset += $segmentLength; endforeach; ?>
         </svg>
-        <div class="donut-total"><strong><?= number_format($statusTotal) ?></strong><span>transactions</span></div>
+        <div class="donut-total"><strong><?= number_format($statusTotal) ?></strong><span>Transactions</span></div>
       </div>
       <ul class="status-legend">
         <?php foreach ($statusCounts as $status => $count): ?><li><span class="legend-swatch status-color-<?= e(strtolower($status)) ?>"></span><span><?= e($statusLabels[$status]) ?></span><strong><?= number_format($count) ?></strong></li><?php endforeach; ?>
@@ -85,7 +85,7 @@ include __DIR__ . '/../includes/admin_header.php';
     </div>
   </section>
   <section class="admin-chart-card">
-    <div class="admin-chart-heading"><div><h2>Monthly activity</h2><p>Requests and loans over the last six months</p></div><span class="chart-heading-icon"><i class="bi bi-bar-chart" aria-hidden="true"></i></span></div>
+    <div class="admin-chart-heading"><div><h2>Monthly Activity</h2><p>Requests and Loans Over the Last Six Months</p></div><span class="chart-heading-icon"><i class="bi bi-bar-chart" aria-hidden="true"></i></span></div>
     <div class="activity-chart" role="img" aria-label="Monthly transaction counts for the last six months">
       <?php foreach ($monthlyActivity as $monthActivity): $barHeight = $monthlyMax > 0 ? max(4, (int)round($monthActivity['value'] / $monthlyMax * 100)) : 0; ?>
       <div class="activity-month"><div class="activity-bar-area"><span class="activity-value"><?= $monthActivity['value'] > 0 ? number_format($monthActivity['value']) : '' ?></span><span class="activity-bar" style="height:<?= $barHeight ?>%"></span></div><span class="activity-month-label"><?= e($monthActivity['label']) ?></span></div>
@@ -95,16 +95,16 @@ include __DIR__ . '/../includes/admin_header.php';
   </section>
 </div>
 <section>
-  <div class="admin-section-title"><h2>Recent transactions</h2><a href="borrowed.php">View active borrowings</a></div>
+  <div class="admin-section-title"><h2>Recent Transactions</h2><a href="borrowed.php">View Active Borrowings</a></div>
   <form method="get" class="search">
-    <select name="borrower_type"><option value="">All borrower types</option>
+    <select name="borrower_type"><option value="">All Borrower Types</option>
       <?php foreach ($borrowerTypes as $type => $label): ?><option value="<?= e($type) ?>" <?= $typeFilter === $type ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
     </select>
     <button class="btn">Filter</button>
   </form>
   <div class="admin-table-wrap">
   <table>
-    <tr><th>#</th><th>Equipment</th><th>Borrower type</th><th>Borrower</th><th>Qty</th><th>Requested / borrowed</th><th>Due</th><th>Status</th></tr>
+    <tr><th>#</th><th>Equipment</th><th>Borrower Type</th><th>Borrower</th><th>Qty</th><th>Requested / Borrowed</th><th>Due</th><th>Status</th></tr>
     <?php foreach ($recent as $row):
         $overdue = $row['status'] === 'Borrowed' && $row['due_date'] < date('Y-m-d');
         $label = $overdue ? 'Overdue' : $row['status'];

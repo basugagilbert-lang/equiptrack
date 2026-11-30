@@ -176,7 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </aside>
 <main class="auth-main">
 <form method="post" class="login-box auth-card <?= $loginType === 'admin' ? 'admin-mode' : '' ?>">
-  <div class="auth-heading"><h1>Log in</h1><p>Use your school account to continue.</p></div>
+  <div class="auth-heading"><h1>Log In</h1><p>Use Your School Account to Continue.</p></div>
   <?php if (($f = flash())): ?><div class="alert <?= e($f[1]) ?>"><?= e($f[0]) ?></div><?php endif; ?>
   <?php if ($error): ?><div class="alert err" role="alert"><?= e($error) ?></div><?php endif; ?>
   <div class="login-tabs" role="tablist" aria-label="Choose account type">
@@ -192,16 +192,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <label><span class="auth-label"><i class="bi bi-lock" aria-hidden="true"></i>Password</span><input type="password" name="password" required autocomplete="current-password"></label>
     <button class="btn auth-submit" id="login-submit">Sign in as <?= e(ucfirst($loginType)) ?> <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
     <div id="student-registration" <?= $loginType !== 'student' ? 'hidden' : '' ?>>
-      <small>First time using EquipTrack? <a href="register.php">Create a student account</a></small>
+      <small>First time using EquipTrack? <a href="register.php">Create a Student Account</a></small>
     </div>
     <div id="instructor-registration" <?= $loginType !== 'instructor' ? 'hidden' : '' ?>>
-      <small>No account yet? <a href="register_instructor.php">Create an Instructor account</a></small>
+      <small>No account yet? <a href="register_instructor.php">Create an Instructor Account</a></small>
     </div>
     <div id="staff-registration" <?= $loginType !== 'staff' ? 'hidden' : '' ?>>
-      <small>No account yet? <a href="register_staff.php">Create a Staff account</a></small>
+      <small>No account yet? <a href="register_staff.php">Create a Staff Account</a></small>
     </div>
     <?php if ($loginType === 'admin' && $firstAdminSetupAvailable): ?><small><a href="setup_admin.php">Set up the first administrator account</a></small><?php endif; ?>
-    <small class="forgot-link"><a id="forgot-password-link" href="forgot_password.php?role=<?= e($loginType) ?>"><i class="bi bi-question-circle" aria-hidden="true"></i> Forgot password?</a></small>
+    <small class="forgot-link" id="forgot-password-link-container" <?= $loginType === 'admin' ? 'hidden' : '' ?>><a id="forgot-password-link" href="forgot_password.php?role=<?= e($loginType) ?>"><i class="bi bi-question-circle" aria-hidden="true"></i> Forgot password?</a></small>
   </div>
 </form>
 </main>
@@ -220,7 +220,26 @@ const registrationLinks = {
   staff: document.getElementById('staff-registration')
 };
 const forgotPasswordLink = document.getElementById('forgot-password-link');
-if (!loginForm || !loginTypeInput || !loginPanel || !loginIdLabel || !loginSubmit || !forgotPasswordLink) return;
+const forgotPasswordContainer = document.getElementById('forgot-password-link-container');
+if (!loginForm || !loginTypeInput || !loginPanel || !loginIdLabel || !loginSubmit || !forgotPasswordLink || !forgotPasswordContainer) return;
+loginSubmit.addEventListener('click', () => {
+  loginSubmit.classList.remove('login-clicked');
+  void loginSubmit.offsetWidth;
+  loginSubmit.classList.add('login-clicked');
+  window.setTimeout(() => loginSubmit.classList.remove('login-clicked'), 420);
+});
+loginForm.addEventListener('submit', event => {
+  if (loginForm.dataset.animationComplete === 'true') return;
+  event.preventDefault();
+  loginSubmit.classList.add('login-submitting');
+  loginSubmit.disabled = true;
+  loginSubmit.setAttribute('aria-busy', 'true');
+  loginSubmit.innerHTML = 'Signing in <i class="bi bi-arrow-repeat" aria-hidden="true"></i>';
+  window.setTimeout(() => {
+    loginForm.dataset.animationComplete = 'true';
+    loginForm.requestSubmit();
+  }, 500);
+});
 function selectLoginType(type) {
   const isAdmin = type === 'admin';
   const labels = { student: 'Student ID', instructor: 'Employee ID', staff: 'Employee ID', admin: 'Username' };
@@ -236,6 +255,7 @@ function selectLoginType(type) {
   if (registrationLinks.student) registrationLinks.student.hidden = type !== 'student';
   if (registrationLinks.instructor) registrationLinks.instructor.hidden = type !== 'instructor';
   if (registrationLinks.staff) registrationLinks.staff.hidden = type !== 'staff';
+  forgotPasswordContainer.hidden = isAdmin;
   forgotPasswordLink.href = 'forgot_password.php?role=' + encodeURIComponent(type);
   loginForm.classList.toggle('admin-mode', isAdmin);
   const username = document.getElementById('username');

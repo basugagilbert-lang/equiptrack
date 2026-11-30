@@ -73,7 +73,7 @@ include __DIR__ . '/../includes/admin_header.php';
   <form method="get" class="search">
     <label>From<input type="date" name="from" value="<?= e($from) ?>" required></label>
     <label>To<input type="date" name="to" value="<?= e($to) ?>" required></label>
-    <select name="borrower_type"><option value="">All borrower types</option>
+    <select name="borrower_type"><option value="">All Borrower Types</option>
       <?php foreach ($borrowerTypes as $type => $label): ?><option value="<?= e($type) ?>" <?= $typeFilter === $type ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
     </select>
     <button class="btn">Generate report</button>
@@ -82,15 +82,15 @@ include __DIR__ . '/../includes/admin_header.php';
   </form>
 </section>
 <div class="admin-stat-grid">
-  <div class="admin-stat"><strong><?= count($rows) ?></strong><span>Transaction records</span></div>
-  <div class="admin-stat primary"><strong><?= $totalUnits ?></strong><span>Units in these records</span></div>
-  <div class="admin-stat"><strong><?= e($from) ?></strong><span>From date</span></div>
-  <div class="admin-stat"><strong><?= e($to) ?></strong><span>To date</span></div>
+  <div class="admin-stat"><strong><?= count($rows) ?></strong><span>Transaction Records</span></div>
+  <div class="admin-stat primary"><strong><?= $totalUnits ?></strong><span>Units in These Records</span></div>
+  <div class="admin-stat"><strong><?= e($from) ?></strong><span>From Date</span></div>
+  <div class="admin-stat"><strong><?= e($to) ?></strong><span>To Date</span></div>
 </div>
 <section>
-  <div class="admin-section-title"><h2>Transaction report</h2></div>
+  <div class="admin-section-title"><h2>Transaction Report</h2></div>
   <div class="admin-table-wrap"><table>
-    <tr><th>#</th><th>Equipment</th><th>Borrower type</th><th>Borrower</th><th>Qty</th><th>Requested</th><th>Needed</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th><th>Purpose / subject</th><th>Condition / notes</th></tr>
+    <tr><th>#</th><th>Equipment</th><th>Borrower Type</th><th>Borrower</th><th>Qty</th><th>Requested</th><th>Needed</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th><th>Purpose / Subject</th><th>Condition / Notes</th></tr>
     <?php foreach ($rows as $row):
         $overdue = $row['status'] === 'Borrowed' && $row['due_date'] < $today;
         $displayStatus = $overdue ? 'Overdue' : $row['status'];
@@ -108,7 +108,7 @@ include __DIR__ . '/../includes/admin_header.php';
       <td><?= e($row['purpose'] ?: '-') ?><?= $row['subject_class'] ? '<br><small>' . e($row['subject_class']) . '</small>' : '' ?></td>
       <td><?= e($row['return_condition'] ?: '-') ?><?= $row['remarks'] ? '<br>' . e($row['remarks']) : '' ?></td>
     </tr>
-    <?php endforeach; if (!$rows): ?><tr><td colspan="13" class="muted">No transactions in this date range.</td></tr><?php endif; ?>
+    <?php endforeach; if (!$rows): ?><tr><td colspan="13" class="muted">No Transactions in This Date Range.</td></tr><?php endif; ?>
   </table></div>
 </section>
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>

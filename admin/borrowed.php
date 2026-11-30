@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/admin_auth.php';
-$title = 'Borrowed equipment';
+$title = 'Borrowed Equipment';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = isset($_POST['id']) ? filter_var($_POST['id'], FILTER_VALIDATE_INT) : false;
@@ -77,13 +77,13 @@ $rows = $query->fetchAll();
 include __DIR__ . '/../includes/admin_header.php';
 ?>
 <section>
-  <div class="admin-section-title"><h2>Active borrowings</h2></div>
-  <form method="get" class="search"><input name="q" placeholder="Search equipment or borrower" value="<?= e($search) ?>">
-    <select name="borrower_type"><option value="">All borrower types</option>
+  <div class="admin-section-title"><h2>Active Borrowings</h2></div>
+  <form method="get" class="search"><input name="q" placeholder="Search Equipment or Borrower" value="<?= e($search) ?>">
+    <select name="borrower_type"><option value="">All Borrower Types</option>
       <?php foreach ($borrowerTypes as $type => $label): ?><option value="<?= e($type) ?>" <?= $typeFilter === $type ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
     </select><button class="btn">Search</button></form>
   <div class="admin-table-wrap"><table>
-    <tr><th>Equipment</th><th>Borrower type</th><th>Borrower</th><th>Qty</th><th>Borrowed</th><th>Due</th><th>Purpose / subject</th><th>Status</th><th>Mark as returned</th></tr>
+    <tr><th>Equipment</th><th>Borrower Type</th><th>Borrower</th><th>Qty</th><th>Borrowed</th><th>Due</th><th>Purpose / Subject</th><th>Status</th><th>Mark as Returned</th></tr>
     <?php foreach ($rows as $row): $overdue = $row['due_date'] < date('Y-m-d'); ?><tr>
       <td><?= e($row['equipment_name']) ?><br><small class="muted"><?= e($row['code']) ?></small></td>
       <td><span class="tag grey"><?= e($borrowerTypes[$row['borrower_type']] ?? 'Borrower') ?></span></td>
@@ -93,10 +93,10 @@ include __DIR__ . '/../includes/admin_header.php';
       <td><span class="tag <?= $overdue ? 'red' : 'green' ?>"><?= $overdue ? 'Overdue' : 'Borrowed' ?></span></td>
       <td><form method="post" class="admin-inline-form">
         <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
-        <select name="condition" aria-label="Condition on return"><option value="Good">Good</option><option value="Damaged">Damaged</option><option value="Lost">Lost</option></select>
+        <select name="condition" aria-label="Condition on Return"><option value="Good">Good</option><option value="Damaged">Damaged</option><option value="Lost">Lost</option></select>
         <button class="btn sm">Mark as Returned</button>
       </form></td>
-    </tr><?php endforeach; if (!$rows): ?><tr><td colspan="9" class="muted">No active borrowings found.</td></tr><?php endif; ?>
+    </tr><?php endforeach; if (!$rows): ?><tr><td colspan="9" class="muted">No Active Borrowings Found.</td></tr><?php endif; ?>
   </table></div>
 </section>
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>

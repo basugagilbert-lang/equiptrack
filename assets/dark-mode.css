@@ -41,3 +41,65 @@ body[data-theme="dark"] .admin-main>section td{background:#1c293d!important;colo
 body[data-theme="dark"] .admin-main>section td .muted{color:#bac6d6!important}
 body[data-theme="dark"] .admin-main>section .tag.grey{background:#39475b!important;color:#e3e9f2!important}
 @media(max-width:600px){.global-theme-toggle.theme-floating{right:12px;top:12px;width:42px;height:42px}.theme-brand-tools{gap:6px}.theme-brand-tools .brand,.theme-brand-tools .profile-brand,.theme-brand-tools .portal-brand,.theme-brand-tools .admin-brand,.theme-brand-tools .auth-brandbar{min-width:0}}
+
+/* Keep borrower and student pages readable when their base styles use light surfaces. */
+body[data-theme="dark"].portal-body .portal-content>section,
+body[data-theme="dark"].portal-body .portal-content .stat,
+body[data-theme="dark"].portal-body .portal-content .card{background:#1c293d!important;border-color:#35445b!important;color:#e3e9f2!important}
+body[data-theme="dark"].portal-body .portal-content>section h1,
+body[data-theme="dark"].portal-body .portal-content>section h2,
+body[data-theme="dark"].portal-body .portal-content>section h3,
+body[data-theme="dark"].portal-body .portal-content .stat b{color:#f1f5fb!important}
+body[data-theme="dark"].portal-body .portal-content>section p,
+body[data-theme="dark"].portal-body .portal-content>section small,
+body[data-theme="dark"].portal-body .portal-content .stat span,
+body[data-theme="dark"].portal-body .portal-content .muted{color:#c3cede!important}
+body[data-theme="dark"].portal-body .portal-content table,
+body[data-theme="dark"].portal-body .portal-content table tr,
+body[data-theme="dark"].portal-body .portal-content table td{background:#1c293d!important;color:#e3e9f2!important;border-color:#35445b!important}
+body[data-theme="dark"].portal-body .portal-content table th{background:#26364d!important;color:#dce6f5!important;border-color:#46566e!important}
+body[data-theme="dark"].portal-body .portal-content input,
+body[data-theme="dark"].portal-body .portal-content select,
+body[data-theme="dark"].portal-body .portal-content textarea{background:#17243b!important;color:#edf2f8!important;border-color:#46566e!important}
+body[data-theme="dark"] .portal-sidebar{background:#0c1422;color:#edf2f8}
+.global-theme-toggle{min-width:40px;min-height:40px;transition:background-color .15s ease,transform .15s ease}
+.global-theme-toggle:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+/* Also cover the compact student pages whose content is rendered directly under main. */
+body[data-theme="dark"] main section,
+body[data-theme="dark"] .portal-content section{background:#1c293d!important;color:#e3e9f2!important;border-color:#35445b!important}
+body[data-theme="dark"] main section h1,
+body[data-theme="dark"] main section h2,
+body[data-theme="dark"] main section h3,
+body[data-theme="dark"] .portal-content section h1,
+body[data-theme="dark"] .portal-content section h2,
+body[data-theme="dark"] .portal-content section h3{color:#f1f5fb!important}
+body[data-theme="dark"] main section table,
+body[data-theme="dark"] main section tbody,
+body[data-theme="dark"] main section tr,
+body[data-theme="dark"] main section td,
+body[data-theme="dark"] .portal-content section table,
+body[data-theme="dark"] .portal-content section tbody,
+body[data-theme="dark"] .portal-content section tr,
+body[data-theme="dark"] .portal-content section td{background:#1c293d!important;color:#e3e9f2!important;border-color:#35445b!important}
+body[data-theme="dark"] main section th,
+body[data-theme="dark"] .portal-content section th{background:#26364d!important;color:#e6edf8!important;border-color:#46566e!important}
+body[data-theme="dark"] main section .muted,
+body[data-theme="dark"] main section small,
+body[data-theme="dark"] .portal-content section .muted,
+body[data-theme="dark"] .portal-content section small{color:#c3cede!important}
+body[data-theme="dark"] .stat{background:#1c293d!important;color:#f1f5fb!important;border-color:#35445b!important}
+body[data-theme="dark"] .stat b{color:#fff!important}
+body[data-theme="dark"] .stat span{color:#d3dceb!important}
+body[data-theme="light"] button.global-theme-toggle,
+body:not([data-theme="dark"]) button.global-theme-toggle{background:#fff!important;background-image:none!important;color:#14213d!important;border-color:#c6cfdd!important}
+body[data-theme="light"] button.global-theme-toggle:hover,
+body:not([data-theme="dark"]) button.global-theme-toggle:hover{background:#eef2f8!important;color:#14213d!important}
+/* Equipment catalog text and table cells need stronger contrast on the student page. */
+body[data-theme="dark"] .portal-content>section:last-of-type h3{color:#fff!important}
+body[data-theme="dark"] .portal-content>section:last-of-type table,
+body[data-theme="dark"] .portal-content>section:last-of-type tbody,
+body[data-theme="dark"] .portal-content>section:last-of-type tr,
+body[data-theme="dark"] .portal-content>section:last-of-type td{background-color:#1c293d!important;color:#f1f5fb!important}
+body[data-theme="dark"] .portal-content>section:last-of-type th{background-color:#26364d!important;color:#fff!important}
+body[data-theme="dark"] .portal-content>section:last-of-type td a:not(.btn){color:#c4d8ff!important}
+body[data-theme="dark"] .portal-content>section:last-of-type .tag.green{background:#145c42!important;color:#d8ffeb!important}

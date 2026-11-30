@@ -10,10 +10,10 @@ $portalGroups = $portalAdmin ? [
     'Overview' => [['dashboard.php', 'Dashboard', 'bi-grid-1x2', 0]],
     'Equipment' => [['borrow.php', 'Issue equipment', 'bi-box-arrow-up-right', 0], ['approvals.php', 'Approvals', 'bi-inbox', $pendingApprovals], ['transactions.php', 'Transactions', 'bi-arrow-left-right', 0], ['equipment.php', 'Equipment', 'bi-pc-display-horizontal', 0]],
     'Directory' => [['borrowers.php', 'Borrowers', 'bi-people', 0], ['users.php', 'Users', 'bi-person-gear', 0], ['reports.php', 'Reports', 'bi-bar-chart', 0]],
-    'Account' => [['account.php', 'My account', 'bi-shield-lock', 0]],
+    'Account' => [['account.php', 'My Account', 'bi-shield-lock', 0]],
 ] : [
-    'Workspace' => [['my_items.php', 'My items', 'bi-grid-1x2', 0], ['borrow.php', 'Browse equipment', 'bi-search', 0]],
-    'Account' => [['account.php', 'My account', 'bi-person-gear', 0]],
+    'Workspace' => [['my_items.php', 'My Items', 'bi-grid-1x2', 0], ['borrow.php', 'Browse Equipment', 'bi-search', 0]],
+    'Account' => [['account.php', 'My Account', 'bi-person-gear', 0]],
 ];
 ?>
 <!DOCTYPE html>
@@ -37,6 +37,6 @@ $portalGroups = $portalAdmin ? [
     <div class="portal-sidebar-footer"><div class="portal-user"><span class="portal-avatar"><?= e($portalInitial) ?></span><span><strong><?= e($portalUserName) ?></strong><small><?= e($portalUserRole) ?></small></span></div><a class="portal-logout" href="logout.php"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Log out</span></a></div>
   </aside>
   <main class="portal-main">
-    <header class="portal-topbar"><span><i class="bi bi-building" aria-hidden="true"></i> School equipment borrowing</span><span class="portal-role-chip"><?= e($portalUserRole) ?></span></header>
+    <header class="portal-topbar"><span><i class="bi bi-building" aria-hidden="true"></i> School Equipment Borrowing</span><span class="portal-role-chip"><?= e($portalUserRole) ?></span></header>
     <div class="portal-content">
       <?php if ($f): ?><div class="alert <?= e($f[1]) ?>" role="status"><?= e($f[0]) ?></div><?php endif; ?>

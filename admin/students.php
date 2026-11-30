@@ -159,48 +159,48 @@ include __DIR__ . '/../includes/admin_header.php';
 ?>
 <?php if ($error): ?><div class="alert err admin-form-error" role="alert"><?= e($error) ?></div><?php endif; ?>
 <section>
-  <h2><?= $edit ? 'Edit student' : 'Add student' ?></h2>
+  <h2><?= $edit ? 'Edit Student' : 'Add Student' ?></h2>
   <form method="post" class="grid">
     <?= csrf_field() ?><input type="hidden" name="action" value="<?= $edit ? 'edit' : 'add' ?>">
     <?php if ($edit): ?><input type="hidden" name="id" value="<?= (int)$edit['id'] ?>"><?php endif; ?>
     <label>Student ID<input name="id_number" maxlength="30" required value="<?= e($values['id_number']) ?>"></label>
-    <label>Full name<input name="name" maxlength="100" required value="<?= e($values['name']) ?>"></label>
-    <label>Course / year or section<input name="grade_section" maxlength="50" value="<?= e($values['grade_section']) ?>"></label>
+    <label>Full Name<input name="name" maxlength="100" required value="<?= e($values['name']) ?>"></label>
+    <label>Course / Year or Section<input name="grade_section" maxlength="50" value="<?= e($values['grade_section']) ?>"></label>
     <label>Contact<input name="contact" maxlength="50" value="<?= e($values['contact']) ?>"></label>
     <label>Birthday<input type="date" name="birthday" <?= !$edit ? 'required' : '' ?> value="<?= e($values['birthday']) ?>"></label>
     <?php if (!$edit || !empty($edit['account_id'])): ?><label>Email address<input type="email" name="email" maxlength="150" <?= !$edit ? 'required' : '' ?> value="<?= e($values['email']) ?>"></label><?php endif; ?>
     <?php if (!$edit): ?>
     <label>Username<input name="username" minlength="4" maxlength="30" pattern="[A-Za-z0-9_]+" required value="<?= e($values['username']) ?>"></label>
-    <label>Initial password (8+ characters, uppercase, lowercase, and a number)
+    <label>Initial Password (8+ Characters, Uppercase, Lowercase, and a Number)
       <input type="password" name="password" minlength="<?= INITIAL_BORROWER_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password">
     </label>
-    <label>Confirm initial password
+    <label>Confirm Initial Password
       <input type="password" name="confirm_password" minlength="<?= INITIAL_BORROWER_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password">
     </label>
-    <p class="muted">The student must change this password at first sign-in.</p>
+    <p class="muted">The Student Must Change This Password at First Sign-In.</p>
     <?php endif; ?>
-    <div class="actions"><button class="btn"><?= $edit ? 'Save student' : 'Create student account' ?></button>
+    <div class="actions"><button class="btn"><?= $edit ? 'Save Student' : 'Create Student Account' ?></button>
       <?php if ($edit): ?><a class="btn ghost" href="students.php">Cancel</a><?php endif; ?></div>
   </form>
 </section>
 <section>
-  <div class="admin-section-title"><h2>Student accounts</h2></div>
-  <form class="search" method="get"><input name="q" placeholder="Search name, ID, or username" value="<?= e($search) ?>"><button class="btn">Search</button></form>
+  <div class="admin-section-title"><h2>Student Accounts</h2></div>
+  <form class="search" method="get"><input name="q" placeholder="Search Name, ID, or Username" value="<?= e($search) ?>"><button class="btn">Search</button></form>
   <div class="admin-table-wrap"><table>
-    <tr><th>Student ID</th><th>Name</th><th>Course / section</th><th>Contact</th><th>Username / email</th><th>Status</th><th>Actions</th></tr>
+    <tr><th>Student ID</th><th>Name</th><th>Course / Section</th><th>Contact</th><th>Username / Email</th><th>Status</th><th>Actions</th></tr>
     <?php foreach ($students as $student): ?><tr>
       <td><?= e($student['id_number']) ?></td><td><?= e($student['name']) ?></td>
       <td><?= e($student['grade_section'] ?? '-') ?></td><td><?= e($student['contact'] ?? '-') ?></td>
-      <td><?= e($student['username'] ?? 'No login account') ?><br><small class="muted"><?= e($student['email'] ?? '') ?></small></td>
-      <td><?php if ($student['account_id'] === null): ?><span class="tag grey">No account</span>
+      <td><?= e($student['username'] ?? 'No Login Account') ?><br><small class="muted"><?= e($student['email'] ?? '') ?></small></td>
+      <td><?php if ($student['account_id'] === null): ?><span class="tag grey">No Account</span>
         <?php else: ?><span class="tag <?= $student['active'] ? 'green' : 'red' ?>"><?= $student['active'] ? 'Active' : 'Disabled' ?></span><?php endif; ?></td>
       <td class="row-actions"><a href="?edit=<?= (int)$student['id'] ?>">Edit</a>
         <?php if ($student['account_id'] !== null): ?>
         <form method="post" class="admin-inline-form"><?= csrf_field() ?><input type="hidden" name="action" value="toggle">
           <input type="hidden" name="account_id" value="<?= (int)$student['account_id'] ?>"><button class="link"><?= $student['active'] ? 'Deactivate' : 'Activate' ?></button></form>
         <form method="post" class="admin-inline-form"><?= csrf_field() ?><input type="hidden" name="action" value="reset">
-          <input type="hidden" name="account_id" value="<?= (int)$student['account_id'] ?>"><input type="password" name="password" minlength="<?= PASSWORD_MIN_LENGTH ?>" placeholder="New password (6+ chars)" required>
-          <button class="link">Reset password</button></form>
+          <input type="hidden" name="account_id" value="<?= (int)$student['account_id'] ?>"><input type="password" name="password" minlength="<?= PASSWORD_MIN_LENGTH ?>" placeholder="New Password (6+ Characters)" required>
+          <button class="link">Reset Password</button></form>
         <?php endif; ?>
       </td>
     </tr><?php endforeach; if (!$students): ?><tr><td colspan="7" class="muted">No students found.</td></tr><?php endif; ?>

@@ -28,13 +28,13 @@ $borrowerPendingCount = (int)$borrowerPendingQuery->fetchColumn();
       <p class="portal-nav-label">Workspace</p>
       <a href="<?= e($borrowerPrefix) ?>dashboard.php"<?= $borrowerPage === 'dashboard.php' || $borrowerPage === 'borrowed_detail.php' ? ' class="active" aria-current="page"' : '' ?>><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span></a>
       <a href="<?= e($borrowerPrefix) ?>dashboard.php#available-equipment"<?= $borrowerPage === 'request.php' ? ' class="active"' : '' ?>><i class="bi bi-search" aria-hidden="true"></i><span>Browse equipment</span></a>
-      <a href="<?= e($borrowerPrefix) ?>dashboard.php#pending-requests"><i class="bi bi-inbox" aria-hidden="true"></i><span>My requests</span><?php if ($borrowerPendingCount > 0): ?><span class="portal-nav-badge"><?= $borrowerPendingCount ?></span><?php endif; ?></a>
+      <a href="<?= e($borrowerPrefix) ?>dashboard.php#pending-requests"><i class="bi bi-inbox" aria-hidden="true"></i><span>My Requests</span><?php if ($borrowerPendingCount > 0): ?><span class="portal-nav-badge"><?= $borrowerPendingCount ?></span><?php endif; ?></a>
       <p class="portal-nav-label">Account</p>
-      <a href="<?= e($borrowerPrefix) ?>profile.php"<?= $borrowerPage === 'profile.php' ? ' class="active" aria-current="page"' : '' ?>><i class="bi bi-person-gear" aria-hidden="true"></i><span>My profile</span></a>
+      <a href="<?= e($borrowerPrefix) ?>profile.php"<?= $borrowerPage === 'profile.php' ? ' class="active" aria-current="page"' : '' ?>><i class="bi bi-person-gear" aria-hidden="true"></i><span>My Profile</span></a>
     </nav>
     <div class="portal-sidebar-footer"><div class="portal-user"><span class="portal-avatar"><?= e($borrowerInitial) ?></span><span><strong><?= e($borrowerName) ?></strong><small><?= e($borrowerRole) ?></small></span></div><a class="portal-logout" href="<?= e($borrowerLogoutHref) ?>"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Log out</span></a></div>
   </aside>
   <main class="portal-main">
-    <header class="portal-topbar"><span><i class="bi bi-building" aria-hidden="true"></i> School equipment borrowing</span><span class="portal-role-chip"><?= e($borrowerRole) ?></span></header>
+    <header class="portal-topbar"><span><i class="bi bi-building" aria-hidden="true"></i> School Equipment Borrowing</span><span class="portal-role-chip"><?= e($borrowerRole) ?></span></header>
     <div class="portal-content">
       <?php $borrowerFlash = flash(); if ($borrowerFlash): ?><div class="alert <?= e($borrowerFlash[1]) ?>" role="status"><?= e($borrowerFlash[0]) ?></div><?php endif; ?>

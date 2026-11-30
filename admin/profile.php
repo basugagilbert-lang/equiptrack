@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/admin_auth.php';
-$title = 'Admin profile';
+$title = 'Admin Profile';
 $error = '';
 $profileQuery = $pdo->prepare('SELECT full_name, email, two_factor_enabled FROM admins WHERE id=?');
 $profileQuery->execute([(int)$_SESSION['admin_id']]);
@@ -29,18 +29,18 @@ include __DIR__ . '/../includes/admin_header.php';
 ?>
 <?php if ($error): ?><div class="alert err" role="alert"><?= e($error) ?></div><?php endif; ?>
 <section class="form-card">
-  <h2>Profile and password recovery</h2>
-  <p class="muted">Keep a current email address on file to receive password reset links.</p>
+  <h2>Profile and Password Recovery</h2>
+  <p class="muted">Keep a Current Email Address on File to Receive Password Reset Links.</p>
   <form method="post" class="grid">
     <?= csrf_field() ?>
-    <label>Full name<input name="full_name" maxlength="100" required value="<?= e($name) ?>"></label>
+    <label>Full Name<input name="full_name" maxlength="100" required value="<?= e($name) ?>"></label>
     <label>Recovery email<input type="email" name="email" maxlength="150" required value="<?= e($email) ?>"></label>
-    <div class="actions"><button class="btn">Save profile</button><a class="btn ghost" href="account.php">Change password</a></div>
+    <div class="actions"><button class="btn">Save Profile</button><a class="btn ghost" href="account.php">Change Password</a></div>
   </form>
 </section>
 <section>
-  <h2>Two-factor authentication</h2>
+  <h2>Two-Factor Authentication</h2>
   <p>Status: <span class="tag <?= $profile['two_factor_enabled'] ? 'green' : 'amber' ?>"><?= $profile['two_factor_enabled'] ? 'Enabled' : 'Not enabled' ?></span></p>
-  <a class="btn" href="2fa_setup.php"><?= $profile['two_factor_enabled'] ? 'Manage two-factor authentication' : 'Set up two-factor authentication' ?></a>
+  <a class="btn" href="2fa_setup.php"><?= $profile['two_factor_enabled'] ? 'Manage Two-Factor Authentication' : 'Set Up Two-Factor Authentication' ?></a>
 </section>
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>

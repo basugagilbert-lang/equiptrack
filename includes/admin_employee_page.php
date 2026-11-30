@@ -12,7 +12,7 @@ $employeeTypes = [
         'table' => 'staff',
         'title' => 'Staff',
         'department_column' => 'office_department',
-        'department_label' => 'Office / department',
+        'department_label' => 'Office / Department',
         'has_position' => true,
         'has_registration' => true,
     ],
@@ -228,45 +228,45 @@ include __DIR__ . '/admin_header.php';
 <?php if ($config['has_registration']): ?>
 <section>
   <div class="admin-section-title">
-    <h2><?= e($title) ?> approvals <span class="admin-nav-badge"><?= $pendingRegistrationCount ?></span></h2>
+    <h2><?= e($title) ?> Approvals <span class="admin-nav-badge"><?= $pendingRegistrationCount ?></span></h2>
     <a class="btn sm <?= $statusFilter === 'pending' ? '' : 'ghost' ?>" href="<?= e($directoryUrl) ?>?status=pending">Pending Approvals</a>
   </div>
 </section>
 <?php endif; ?>
 <section>
-  <h2><?= $edit ? 'Edit account' : 'Add account' ?></h2>
+  <h2><?= $edit ? 'Edit Account' : 'Add Account' ?></h2>
   <form method="post" class="grid">
     <?= csrf_field() ?><input type="hidden" name="action" value="<?= $edit ? 'edit' : 'add' ?>">
     <?php if ($edit): ?><input type="hidden" name="id" value="<?= (int)$edit['id'] ?>"><?php endif; ?>
     <label>Employee ID<input name="employee_id" maxlength="50" required value="<?= e($values['employee_id']) ?>"></label>
-    <label>Full name<input name="full_name" maxlength="100" required value="<?= e($values['full_name']) ?>"></label>
+    <label>Full Name<input name="full_name" maxlength="100" required value="<?= e($values['full_name']) ?>"></label>
     <label><?= e($config['department_label']) ?><input name="department" maxlength="100" required value="<?= e($values['department']) ?>"></label>
     <?php if ($config['has_position']): ?><label>Position<input name="position" maxlength="100" required value="<?= e($values['position']) ?>"></label><?php endif; ?>
-    <label>Email (optional)<input type="email" name="email" maxlength="150" value="<?= e($values['email']) ?>"></label>
+    <label>Email (Optional)<input type="email" name="email" maxlength="150" value="<?= e($values['email']) ?>"></label>
     <label>Birthday<input type="date" name="birthday" <?= !$edit ? 'required' : '' ?> value="<?= e($values['birthday']) ?>"></label>
     <?php if (!$edit): ?>
-    <label>Initial password (8+ characters, uppercase, lowercase, and a number)
+    <label>Initial Password (8+ Characters, Uppercase, Lowercase, and a Number)
       <input type="password" name="password" minlength="<?= INITIAL_BORROWER_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password">
     </label>
-    <label>Confirm initial password
+    <label>Confirm Initial Password
       <input type="password" name="confirm_password" minlength="<?= INITIAL_BORROWER_PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password">
     </label>
-    <p class="muted">The user must change this password at first sign-in.</p>
+    <p class="muted">The User Must Change This Password at First Sign-In.</p>
     <?php endif; ?>
-    <div class="actions"><button class="btn"><?= $edit ? 'Save changes' : 'Create account' ?></button>
+    <div class="actions"><button class="btn"><?= $edit ? 'Save Changes' : 'Create Account' ?></button>
       <?php if ($edit): ?><a class="btn ghost" href="<?= e($managedBorrowerType === 'instructor' ? 'instructors.php' : 'staff.php') ?>">Cancel</a><?php endif; ?></div>
   </form>
 </section>
 <section>
-  <div class="admin-section-title"><h2><?= e($title) ?> directory</h2></div>
-  <form method="get" class="search"><input name="q" placeholder="Search ID, name, department, or email" value="<?= e($search) ?>">
+  <div class="admin-section-title"><h2><?= e($title) ?> Directory</h2></div>
+  <form method="get" class="search"><input name="q" placeholder="Search ID, Name, Department, or Email" value="<?= e($search) ?>">
     <?php if ($config['has_registration']): ?><select name="status" aria-label="Filter by status">
-      <option value="">All statuses</option>
+      <option value="">All Statuses</option>
       <?php foreach (['pending' => 'Pending', 'active' => 'Active', 'inactive' => 'Inactive', 'rejected' => 'Rejected'] as $statusValue => $statusLabel): ?>
       <option value="<?= e($statusValue) ?>" <?= $statusFilter === $statusValue ? 'selected' : '' ?>><?= e($statusLabel) ?></option>
       <?php endforeach; ?>
     </select><?php endif; ?>
-    <button class="btn">Search / filter</button></form>
+    <button class="btn">Search / Filter</button></form>
   <div class="admin-table-wrap"><table>
     <tr><th>Employee ID</th><th>Name</th><th>Department</th><?php if ($config['has_position']): ?><th>Position</th><?php endif; ?><th>Email</th>
       <?php if ($config['has_registration']): ?><th>Registered</th><?php endif; ?><th>Status</th><th>Actions</th></tr>
@@ -298,10 +298,10 @@ include __DIR__ . '/admin_header.php';
         <?php endif; ?>
         <form method="post" class="admin-inline-form">
           <?= csrf_field() ?><input type="hidden" name="action" value="reset"><input type="hidden" name="id" value="<?= (int)$account['id'] ?>">
-          <input type="password" name="password" minlength="<?= PASSWORD_MIN_LENGTH ?>" placeholder="New password (6+ chars)" required><button class="link">Reset password</button>
+          <input type="password" name="password" minlength="<?= PASSWORD_MIN_LENGTH ?>" placeholder="New Password (6+ Characters)" required><button class="link">Reset Password</button>
         </form>
       </td>
-    </tr><?php endforeach; if (!$accounts): ?><tr><td colspan="<?= ($config['has_position'] ? 7 : 6) + ($config['has_registration'] ? 1 : 0) ?>" class="muted">No accounts found.</td></tr><?php endif; ?>
+    </tr><?php endforeach; if (!$accounts): ?><tr><td colspan="<?= ($config['has_position'] ? 7 : 6) + ($config['has_registration'] ? 1 : 0) ?>" class="muted">No Accounts Found.</td></tr><?php endif; ?>
   </table></div>
 </section>
 <?php include __DIR__ . '/admin_footer.php'; ?>

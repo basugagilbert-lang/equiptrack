@@ -73,31 +73,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="auth-layout">
 <aside class="auth-side">
   <div class="auth-side-top"><a class="auth-home-link" href="index.php"><i class="bi bi-arrow-left" aria-hidden="true"></i> Home</a><a class="auth-brandbar" href="index.php"><span class="auth-brandmark">E</span><span><strong>EquipTrack</strong><small>School equipment system</small></span></a></div>
-  <div class="auth-side-copy"><span class="auth-kicker">STUDENT REGISTRATION</span><h2>Create your account.</h2><p>Register once and start borrowing school equipment in minutes.</p>
-    <ol class="auth-benefits"><li><span>1</span>Browse live equipment availability</li><li><span>2</span>Request items and track approvals</li><li><span>3</span>See due dates and borrowing history</li></ol>
+  <div class="auth-side-copy"><span class="auth-kicker">STUDENT REGISTRATION</span><h2>Create Your Account.</h2><p>Register once and start borrowing school equipment in minutes.</p>
+    <ol class="auth-benefits"><li><span>1</span>Browse Live Equipment Availability</li><li><span>2</span>Request Items and Track Approvals</li><li><span>3</span>See Due Dates and Borrowing History</li></ol>
   </div>
   <span class="auth-side-footer">&copy; <?= date('Y') ?> EquipTrack</span>
 </aside>
 <main class="auth-main">
 <form method="post" class="login-box wide register-box auth-card" data-password-min-length="<?= PASSWORD_MIN_LENGTH ?>">
-  <div class="auth-heading"><h1>Register</h1><p>Choose your role, then fill in your details.</p></div>
+  <div class="auth-heading"><h1>Register</h1><p>Choose Your Role, Then Fill In Your Details.</p></div>
   <nav class="registration-roles" aria-label="Choose account role"><a class="active" href="register.php">Student</a><a href="register_instructor.php">Instructor</a><a href="register_staff.php">Staff</a></nav>
   <?php if ($error): ?><div class="alert err"><?= e($error) ?></div><?php endif; ?>
   <?= csrf_field() ?>
-  <label>Student ID number<input name="id_number" required value="<?= e($v['id_number']) ?>"></label>
-  <label>Full name<input name="name" required value="<?= e($v['name']) ?>"></label>
-  <label>Course &amp; Section<input name="grade_section" maxlength="50" placeholder="e.g. BSIT- 303" value="<?= e($v['grade_section']) ?>"></label>
-  <label>Contact number<input name="contact" value="<?= e($v['contact']) ?>"></label>
-  <label>Email address<input type="email" name="email" maxlength="150" required value="<?= e($v['email']) ?>"></label>
+  <label>Student ID Number<input name="id_number" required value="<?= e($v['id_number']) ?>"></label>
+  <label>Full Name<input name="name" required value="<?= e($v['name']) ?>"></label>
+  <label>Course and Section<input name="grade_section" maxlength="50" placeholder="e.g. BSIT-303" value="<?= e($v['grade_section']) ?>"></label>
+  <label>Contact Number<input name="contact" value="<?= e($v['contact']) ?>"></label>
+  <label>Email Address<input type="email" name="email" maxlength="150" required value="<?= e($v['email']) ?>"></label>
   <label>Create Your Username<input name="username" required value="<?= e($v['username']) ?>"></label>
-  <label>Password (6+ characters, uppercase, lowercase, and a number)
+  <label>Password (6+ Characters, Uppercase, Lowercase, and a Number)
     <span class="register-password"><input id="student-password" type="password" name="password" minlength="<?= PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password">
       <button type="button" class="btn ghost password-toggle" data-password-toggle="student-password" data-password-label="password" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i><span class="toggle-text">Show</span></button></span>
   </label>
-  <label>Confirm password
+  <label>Confirm Password
     <span class="register-password"><input id="student-confirm" type="password" name="confirm" minlength="<?= PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password">
       <button type="button" class="btn ghost password-toggle" data-password-toggle="student-confirm" data-password-label="confirm password" aria-label="Show confirm password"><i class="bi bi-eye" aria-hidden="true"></i><span class="toggle-text">Show</span></button></span>
   </label>
-  <button class="btn auth-submit">Create account <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-  <small class="auth-bottom-link">Already registered? <a href="login.php">Log in</a></small>
+  <button class="btn auth-submit">Create Account <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+  <small class="auth-bottom-link">Already Registered? <a href="login.php">Log In</a></small>
 </form></main></div><script src="assets/registration.js" defer></script><script src="<?= e(rtrim(BASE_URL, '/')) ?>/assets/theme.js" defer></script></body></html>

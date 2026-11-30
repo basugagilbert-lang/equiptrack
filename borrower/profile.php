@@ -75,26 +75,26 @@ include __DIR__ . '/../includes/borrower_header.php';
 ?>
 <?php if ($error): ?><div class="alert err" role="alert"><?= e($error) ?></div><?php endif; ?>
 <section class="form-card">
-  <h2>Edit profile</h2>
+  <h2>Edit Profile</h2>
   <form method="post" class="grid">
     <?= csrf_field() ?><input type="hidden" name="action" value="profile">
     <label>Employee ID<input value="<?= e($profile['identifier']) ?>" readonly></label>
-    <label>Full name<input name="full_name" maxlength="100" required value="<?= e($profile['full_name']) ?>"></label>
-    <label><?= $type === 'instructor' ? 'Department' : 'Office / department' ?><input name="department" maxlength="100" required value="<?= e($profile['department']) ?>"></label>
+    <label>Full Name<input name="full_name" maxlength="100" required value="<?= e($profile['full_name']) ?>"></label>
+    <label><?= $type === 'instructor' ? 'Department' : 'Office / Department' ?><input name="department" maxlength="100" required value="<?= e($profile['department']) ?>"></label>
     <?php if ($type === 'staff'): ?><label>Position<input name="position" maxlength="100" required value="<?= e($profile['position']) ?>"></label><?php endif; ?>
     <label>Email<input type="email" name="email" maxlength="150" value="<?= e($profile['email']) ?>"></label>
     <label>Phone<input type="tel" name="phone" maxlength="20" value="<?= e($profile['phone']) ?>"></label>
-    <div class="actions"><button class="btn">Save profile</button></div>
+    <div class="actions"><button class="btn">Save Profile</button></div>
   </form>
 </section>
 <section class="form-card">
-  <h2>Change password</h2>
+  <h2>Change Password</h2>
   <form method="post" class="grid">
     <?= csrf_field() ?><input type="hidden" name="action" value="password">
-    <label>Current password<input type="password" name="current_password" required autocomplete="current-password"></label>
-    <label>New password (6+ characters, uppercase, lowercase, and a number)<input type="password" name="new_password" minlength="<?= PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
-    <label>Confirm new password<input type="password" name="confirm_password" minlength="<?= PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
-    <div class="actions"><button class="btn">Change password</button></div>
+    <label>Current Password<input type="password" name="current_password" required autocomplete="current-password"></label>
+    <label>New Password (6+ Characters, Uppercase, Lowercase, and a Number)<input type="password" name="new_password" minlength="<?= PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
+    <label>Confirm New Password<input type="password" name="confirm_password" minlength="<?= PASSWORD_MIN_LENGTH ?>" required autocomplete="new-password"></label>
+    <div class="actions"><button class="btn">Change Password</button></div>
   </form>
 </section>
 <?php include __DIR__ . '/../includes/borrower_footer.php'; ?>

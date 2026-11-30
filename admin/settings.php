@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/admin_auth.php';
-$title = 'Borrower rules';
+$title = 'Borrower Rules';
 $types = ['student', 'instructor', 'staff'];
 $labels = ['student' => 'Student', 'instructor' => 'Instructor', 'staff' => 'Staff'];
 $registrationSettings = [
@@ -109,12 +109,12 @@ include __DIR__ . '/../includes/admin_header.php';
 ?>
 <?php if ($error): ?><div class="alert err" role="alert"><?= e($error) ?></div><?php endif; ?>
 <section>
-  <h2>Borrowing limits and approval behavior</h2>
-  <p class="muted">Auto-approved requests deduct available stock immediately. Other requests wait in the Requests queue.</p>
+  <h2>Borrowing Limits and Approval Behavior</h2>
+  <p class="muted">Auto-Approved Requests Deduct Available Stock Immediately. Other Requests Wait in the Requests Queue.</p>
   <form method="post">
     <?= csrf_field() ?><input type="hidden" name="action" value="rules">
     <div class="admin-table-wrap"><table>
-      <tr><th>Borrower type</th><th>Max items per request</th><th>Max borrow days</th><th>Auto-approve</th></tr>
+      <tr><th>Borrower Type</th><th>Max Items per Request</th><th>Max Borrow Days</th><th>Auto-Approve</th></tr>
       <?php foreach ($types as $type): $rule = $ruleRows[$type] ?? null; ?>
       <tr>
         <td><?= e($labels[$type]) ?></td>
@@ -127,47 +127,47 @@ include __DIR__ . '/../includes/admin_header.php';
       </tr>
       <?php endforeach; ?>
     </table></div>
-    <div class="actions"><button class="btn">Save rules</button></div>
+    <div class="actions"><button class="btn">Save Rules</button></div>
   </form>
 </section>
 <section>
-  <h2>Instructor self-registration</h2>
-  <p class="muted">When disabled, new instructor accounts must be approved from Instructors. This setting is separate from auto-approving equipment requests.</p>
+  <h2>Instructor Self-Registration</h2>
+  <p class="muted">When Disabled, New Instructor Accounts Must Be Approved from Instructors. This Setting Is Separate from Auto-Approving Equipment Requests.</p>
   <form method="post" class="grid">
     <?= csrf_field() ?><input type="hidden" name="action" value="instructor_registration">
     <input type="hidden" name="instructor_auto_approve" value="0">
     <label class="registration-setting">
       <input type="checkbox" name="instructor_auto_approve" value="1" <?= $instructorAutoApprove ? 'checked' : '' ?>>
-      Automatically approve new instructor accounts
+      Automatically Approve New Instructor Accounts
     </label>
-    <div class="actions"><button class="btn">Save registration setting</button></div>
+    <div class="actions"><button class="btn">Save Registration Setting</button></div>
   </form>
 </section>
 <section>
-  <h2>Staff self-registration</h2>
-  <p class="muted">When disabled, new staff accounts must be approved from Staff. This setting is separate from auto-approving equipment requests.</p>
+  <h2>Staff Self-Registration</h2>
+  <p class="muted">When Disabled, New Staff Accounts Must Be Approved from Staff. This Setting Is Separate from Auto-Approving Equipment Requests.</p>
   <form method="post" class="grid">
     <?= csrf_field() ?><input type="hidden" name="action" value="staff_registration">
     <input type="hidden" name="staff_auto_approve" value="0">
     <label class="registration-setting">
       <input type="checkbox" name="staff_auto_approve" value="1" <?= $staffAutoApprove ? 'checked' : '' ?>>
-      Automatically approve new staff accounts
+      Automatically Approve New Staff Accounts
     </label>
-    <div class="actions"><button class="btn">Save registration setting</button></div>
+    <div class="actions"><button class="btn">Save Registration Setting</button></div>
   </form>
 </section>
 <?php if (is_super_admin()): ?>
 <section>
-  <h2>Admin two-factor policy</h2>
-  <p class="muted">When enabled, admins without two-factor authentication must enroll before using the admin console.</p>
+  <h2>Admin Two-Factor Policy</h2>
+  <p class="muted">When Enabled, Admins without Two-Factor Authentication Must Enroll before Using the Admin Console.</p>
   <form method="post" class="grid">
     <?= csrf_field() ?><input type="hidden" name="action" value="require_2fa">
     <input type="hidden" name="require_2fa_for_admins" value="0">
     <label class="registration-setting">
       <input type="checkbox" name="require_2fa_for_admins" value="1" <?= $requireTwoFactorForAdmins ? 'checked' : '' ?>>
-      Require two-factor authentication for all admins
+      Require Two-Factor Authentication for All Admins
     </label>
-    <div class="actions"><button class="btn">Save admin policy</button></div>
+    <div class="actions"><button class="btn">Save Admin Policy</button></div>
   </form>
 </section>
 <?php endif; ?>
